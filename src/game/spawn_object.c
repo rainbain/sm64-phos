@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "audio/external.h"
 #include "engine/geo_layout.h"

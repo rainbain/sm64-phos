@@ -1,8 +1,8 @@
 #ifndef PAINTINGS_H
 #define PAINTINGS_H
 
-#include <PR/ultratypes.h>
-#include <PR/gbi.h>
+#include <ultratypes.h>
+#include <gbi.h>
 
 #include "macros.h"
 #include "types.h"

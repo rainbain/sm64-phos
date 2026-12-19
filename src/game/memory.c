@@ -1,10 +1,9 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "sm64.h"
 
 #define INCLUDED_FROM_MEMORY_C
 
-#include "buffers/zbuffer.h"
 #include "buffers/buffers.h"
 #include "decompress.h"
 #include "game_init.h"
@@ -66,12 +65,12 @@ FORCE_BSS struct MainPoolBlock *sPoolListHeadR;
 static struct MainPoolState *gMainPoolState = NULL;
 
 uintptr_t set_segment_base_addr(s32 segment, void *addr) {
-    sSegmentTable[segment] = (uintptr_t) addr & 0x1FFFFFFF;
+    sSegmentTable[segment] = (uintptr_t) addr;
     return sSegmentTable[segment];
 }
 
 void *get_segment_base_addr(s32 segment) {
-    return (void *) (sSegmentTable[segment] | 0x80000000);
+    return (void *) (sSegmentTable[segment]);
 }
 
 #ifndef NO_SEGMENTED_MEMORY
@@ -79,11 +78,11 @@ void *segmented_to_virtual(const void *addr) {
     size_t segment = (uintptr_t) addr >> 24;
     size_t offset = (uintptr_t) addr & 0x00FFFFFF;
 
-    return (void *) ((sSegmentTable[segment] + offset) | 0x80000000);
+    return (void *) ((sSegmentTable[segment] + offset));
 }
 
 void *virtual_to_segmented(u32 segment, const void *addr) {
-    size_t offset = ((uintptr_t) addr & 0x1FFFFFFF) - sSegmentTable[segment];
+    size_t offset = ((uintptr_t) addr) - sSegmentTable[segment];
 
     return (void *) ((segment << 24) + offset);
 }
@@ -114,11 +113,7 @@ void move_segment_table_to_dmem(void) {
  * freeing the object that was most recently allocated from a side.
  */
 void main_pool_init(UNUSED_CN void *start, void *end) {
-#if defined(VERSION_CN) && !defined(USE_EXT_RAM)
-    sPoolStart = (u8 *) ALIGN16((uintptr_t) &gZBufferEnd) + 16;
-#else
     sPoolStart = (u8 *) ALIGN16((uintptr_t) start) + 16;
-#endif
     sPoolEnd = (u8 *) ALIGN16((uintptr_t) end - 15) - 16;
     sPoolFreeSpace = sPoolEnd - sPoolStart;
 

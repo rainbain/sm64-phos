@@ -16,7 +16,7 @@
 extern "C" {
 #endif
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 /*===========================================================================*
  *	Macro

@@ -1,7 +1,7 @@
 #ifndef FRAMEBUFFERS_H
 #define FRAMEBUFFERS_H
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "config.h"
 

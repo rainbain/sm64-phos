@@ -1,8 +1,8 @@
-#include "PR/os_internal.h"
-#include "PR/R4300.h"
-#include "PR/rcp.h"
-#include "PR/os_pi.h"
-#include "PR/os.h"
+#include "os_internal.h"
+#include "R4300.h"
+#include "rcp.h"
+#include "os_pi.h"
+#include "os.h"
 #include "libultra_internal.h"
 #include "piint.h"
 

@@ -1176,7 +1176,7 @@ void gdm_setup(void) {
     sUpdateYoshiScene = FALSE;
     sUpdateMarioScene = FALSE;
     sCarGdDlNum = 0;
-    osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
+    //osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
     osCreateMesgQueue(&sGdDMAQueue, sGdMesgBuf, ARRAY_COUNT(sGdMesgBuf));
     gd_init();
     load_shapes2();
@@ -1998,24 +1998,6 @@ void gd_dl_flush_vertices(void) {
         }
     }
     func_801A0038();
-}
-
-/**
- * Unused - called by func_801A520C
- */
-static void func_801A01EC(void) {
-    if (D_801BE8B0.validCount >= D_801BE8B0.msgCount) {
-        osRecvMesg(&D_801BE8B0, &sGdDMACompleteMsg, OS_MESG_BLOCK);
-    }
-    osRecvMesg(&D_801BE8B0, &sGdDMACompleteMsg, OS_MESG_BLOCK);
-}
-
-/**
- * Unused - called by func_801A520C
- */
-static void func_801A025C(void) {
-    gGdFrameBufNum ^= 1;
-    osViSwapBuffer(sScreenView->parent->colourBufs[gGdFrameBufNum]);
 }
 
 /* 24EA88 -> 24EAF4 */
@@ -2951,17 +2933,6 @@ void stub_renderer_7(void) {
 void stub_renderer_8(UNUSED u32 arg0) {
 }
 
-/**
- * Unused - called by func_801A520C and Unknown801A5344
- */
-void func_801A4808(void) {
-    while (D_801A8674 != 0) {
-        ;
-    }
-
-    return;
-}
-
 /* 253018 -> 253084 */
 void func_801A4848(s32 linkDl) {
     struct GdDisplayList *curDl;
@@ -2970,12 +2941,6 @@ void func_801A4848(s32 linkDl) {
     sCurrentGdDl = sMHeadMainDls[gGdFrameBufNum];
     branch_cur_dl_to_num(linkDl);
     sCurrentGdDl = curDl;
-}
-
-/**
- * Unused - called by func_801A520C and Unknown801A5344
- */
-void stub_renderer_9(void) {
 }
 
 /* 253094 -> 2530A8 */
@@ -2995,32 +2960,6 @@ void set_active_view(struct ObjView *v) {
 }
 
 void stub_renderer_11(void) {
-}
-
-/**
- * Unused - called by func_801A520C
- */
-void func_801A4918(void) {
-    f32 x;     // c
-    f32 y;     // 8
-    u32 ydiff; // 4
-
-    if (sHandView == NULL || sMenuView == NULL) {
-        return;
-    }
-
-    x = sHandView->upperLeft.x;
-    y = sHandView->upperLeft.y;
-
-    if (!(x > sMenuView->upperLeft.x && x < sMenuView->upperLeft.x + sMenuView->lowerRight.x
-          && y > sMenuView->upperLeft.y && y < sMenuView->upperLeft.y + sMenuView->lowerRight.y)) {
-        return;
-    }
-    ydiff = (y - sMenuView->upperLeft.y) / 25.0f;
-
-    if (ydiff < sItemsInMenu) {
-        sMenuGadgets[ydiff]->drawFlags |= OBJ_HIGHLIGHTED;
-    }
 }
 
 /* 2532D4 -> 2533DC */
@@ -3141,57 +3080,6 @@ void update_view_and_dl(struct ObjView *view) {
             func_801A4848(view->gdDlNum);
         }
     }
-}
-
-/**
- * Unused - called by __main__
- */
-void func_801A520C(void) {
-    UNUSED u8 filler[8];
-
-    start_timer("1frame");
-    start_timer("cpu");
-    stub_renderer_9();
-    reset_cur_dl_indices();
-    parse_p1_controller();
-    setup_timers();
-    start_timer("dlgen");
-    apply_to_obj_types_in_group(OBJ_TYPE_VIEWS, (applyproc_t) update_view_and_dl, gGdViewsGroup);
-    stop_timer("dlgen");
-    restart_timer("netupd");
-    if (!gGdCtrl.newStartPress) {
-        apply_to_obj_types_in_group(OBJ_TYPE_VIEWS, (applyproc_t) Proc801A5110, gGdViewsGroup);
-    }
-    split_timer("netupd");
-    split_timer("cpu");
-    func_801A4808();
-    restart_timer("cpu");
-    func_801A025C();
-    update_cursor();
-    func_801A4918();
-    stop_timer("1frame");
-    sTracked1FrameTime = get_scaled_timer_total("1frame");
-    split_timer("cpu");
-    func_801A01EC();
-}
-
-/**
- * Unused
- */
-void Unknown801A5344(void) {
-    if ((sActiveView = sScreenView) == NULL) {
-        return;
-    }
-
-    reset_cur_dl_indices();
-    sScreenView->gdDlNum = gd_startdisplist(8);
-    start_view_dl(sScreenView);
-    gd_set_one_cycle();
-    gd_enddlsplist_parent();
-    func_801A4848(sScreenView->gdDlNum);
-    stub_renderer_9();
-    func_801A4808();
-    sScreenView->gdDlNum = 0;
 }
 
 /* 253BC8 -> 2540E0 */

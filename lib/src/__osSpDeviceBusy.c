@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 
 s32 __osSpDeviceBusy() {
     register u32 status = IO_READ(SP_STATUS_REG);

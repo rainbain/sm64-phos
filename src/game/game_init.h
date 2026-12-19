@@ -1,10 +1,10 @@
 #ifndef GAME_INIT_H
 #define GAME_INIT_H
 
-#include <PR/ultratypes.h>
-#include <PR/gbi.h>
-#include <PR/os_cont.h>
-#include <PR/os_message.h>
+#include <ultratypes.h>
+#include <gbi.h>
+#include <os.h>
+#include <os_cont.h>
 
 #include "types.h"
 #include "memory.h"
@@ -13,7 +13,6 @@
 
 struct GfxPool {
     Gfx buffer[GFX_POOL_SIZE];
-    struct SPTask spTask;
 };
 
 struct DemoInput {

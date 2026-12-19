@@ -1,7 +1,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "types.h"
 #include "area.h"

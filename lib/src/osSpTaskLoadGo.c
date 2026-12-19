@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 #include <macros.h>
 
 #define _osVirtualToPhysical(ptr)                                                                      \

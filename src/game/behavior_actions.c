@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "types.h"
 #include "actors/common1.h"

@@ -58,7 +58,7 @@ def clean_assets(local_asset_file):
             pass
 
 
-def main():
+def main(argv):
     # In case we ever need to change formats of generated files, we keep a
     # revision ID in the local asset file.
     new_version = 7
@@ -71,17 +71,17 @@ def main():
         local_asset_file = None
         local_version = -1
 
-    langs = sys.argv[1:]
+    langs = argv[1:]
     if langs == ["--clean"]:
         clean_assets(local_asset_file)
-        sys.exit(0)
+        return
 
     all_langs = ["jp", "us", "eu", "sh", "cn"]
     if not langs or not all(a in all_langs for a in langs):
         langs_str = " ".join("[" + lang + "]" for lang in all_langs)
-        print("Usage: " + sys.argv[0] + " " + langs_str)
+        print("Usage: " + argv[0] + " " + langs_str)
         print("For each version, baserom.<version>.z64 must exist")
-        sys.exit(1)
+        raise RuntimeError
 
     asset_map = read_asset_map()
     all_assets = []
@@ -140,7 +140,8 @@ def main():
                 roms[lang] = f.read()
         except Exception as e:
             print("Failed to open " + fname + "! " + str(e))
-            sys.exit(1)
+            raise RuntimeError
+            return
         sha1 = hashlib.sha1(roms[lang]).hexdigest()
         with open("sm64." + lang + ".sha1", "r") as f:
             expected_sha1 = f.read().split()[0]
@@ -152,7 +153,7 @@ def main():
                 + ", expected "
                 + expected_sha1
             )
-            sys.exit(1)
+            raise RuntimeError
 
     # Make sure tools exist
     subprocess.check_call(
@@ -285,6 +286,3 @@ def main():
     )
     with open(".assets-local.txt", "w") as f:
         f.write(output)
-
-
-main()

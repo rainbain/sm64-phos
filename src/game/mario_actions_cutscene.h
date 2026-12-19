@@ -1,7 +1,7 @@
 #ifndef MARIO_ACTIONS_CUTSCENE_H
 #define MARIO_ACTIONS_CUTSCENE_H
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "macros.h"
 #include "types.h"

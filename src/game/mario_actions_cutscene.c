@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "prevent_bss_reordering.h"
 #include "sm64.h"

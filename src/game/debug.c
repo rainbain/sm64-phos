@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "behavior_data.h"
 #include "debug.h"

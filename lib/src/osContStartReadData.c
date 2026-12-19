@@ -1,6 +1,6 @@
 #include "libultra_internal.h"
 #include "osContInternal.h"
-#include "PR/ique.h"
+#include "ique.h"
 #include <macros.h>
 #include "controller.h"
 

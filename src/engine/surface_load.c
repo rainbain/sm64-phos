@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "sm64.h"
 #include "game/ingame_menu.h"

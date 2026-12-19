@@ -30,7 +30,6 @@ SOFTWARE.
 
 // file: stdafx.h
 
-
 #define _CRT_SECURE_NO_WARNINGS
 #undef __STRICT_ANSI__
 
@@ -56,6 +55,7 @@ SOFTWARE.
 #include <cstring>
 #include <cmath>
 #include <clocale>
+#include <cstdint>
 
 #include <sstream>
 #include <iomanip>

@@ -1,11 +1,11 @@
 #include "libultra_internal.h"
 #include "macros.h"
-#include "PR/os.h"
+#include "os.h"
 
 #if defined(VERSION_EU) || defined(VERSION_SH) || defined(VERSION_CN)
 #include "new_func.h"
-#include "PR/rcp.h"
-#include "PR/ique.h"
+#include "rcp.h"
+#include "ique.h"
 
 #define ALIGN16(val) (((val) + 0xF) & ~0xF)
 

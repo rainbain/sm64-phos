@@ -1,6 +1,6 @@
 #include "libultra_internal.h"
-#include "PR/os_pi.h"
-#include "PR/rcp.h"
+#include "os_pi.h"
+#include "rcp.h"
 #include "bstring.h"
 #include <sm64.h>
 

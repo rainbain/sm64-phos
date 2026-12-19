@@ -1,7 +1,7 @@
 #ifndef AUDIO_DATA_H
 #define AUDIO_DATA_H
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "internal.h"
 #include "types.h"
@@ -85,9 +85,6 @@ extern s32 gCurrAiBufferIndex;
 
 extern u64 *gAudioCmdBuffers[2];
 extern u64 *gAudioCmd;
-
-extern struct SPTask *gAudioTask;
-extern struct SPTask gAudioTasks[2];
 
 #if defined(VERSION_EU) || defined(VERSION_SH) || defined(VERSION_CN)
 extern f32 D_EU_802298D0;

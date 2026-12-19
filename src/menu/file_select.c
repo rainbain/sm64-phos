@@ -1,5 +1,5 @@
-#include <PR/ultratypes.h>
-#include <PR/gbi.h>
+#include <ultratypes.h>
+#include <gbi.h>
 
 #include "audio/external.h"
 #include "behavior_data.h"

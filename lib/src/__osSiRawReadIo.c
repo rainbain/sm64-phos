@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 
 s32 __osSiRawReadIo(u32 devAddr, u32 *data) {
     if (__osSiDeviceBusy()) {

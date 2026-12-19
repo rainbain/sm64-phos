@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 #include "piint.h"
 
 s32 osEPiRawWriteIo(OSPiHandle *pihandle, u32 devAddr, u32 data) {

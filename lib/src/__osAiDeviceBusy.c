@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 
 s32 __osAiDeviceBusy(void) {
     register s32 status = IO_READ(AI_STATUS_REG);

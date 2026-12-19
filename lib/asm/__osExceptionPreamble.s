@@ -3,9 +3,9 @@
 
 #include "macros.inc"
 
-#include <PR/R4300.h>
-#include <PR/rcp.h>
-#include <PR/ique.h>
+#include <R4300.h>
+#include <rcp.h>
+#include <ique.h>
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
 #define VERSION_EU_SH

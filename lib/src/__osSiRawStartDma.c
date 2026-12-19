@@ -1,6 +1,6 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
-#include "PR/ique.h"
+#include "rcp.h"
+#include "ique.h"
 
 s32 __osSiRawStartDma(s32 dir, void *addr) {
 #ifdef VERSION_CN

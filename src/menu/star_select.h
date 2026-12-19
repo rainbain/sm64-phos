@@ -1,8 +1,8 @@
 #ifndef STAR_SELECT_H
 #define STAR_SELECT_H
 
-#include <PR/ultratypes.h>
-#include <PR/gbi.h>
+#include <ultratypes.h>
+#include <gbi.h>
 
 #include "types.h"
 

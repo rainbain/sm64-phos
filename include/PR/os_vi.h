@@ -1,8 +1,8 @@
 #ifndef _ULTRA64_VI_H_
 #define _ULTRA64_VI_H_
 
-#include <PR/ultratypes.h>
-#include <PR/os_message.h>
+#include <ultratypes.h>
+#include <os_message.h>
 
 //TODO: figure out what this is
 #define VI_STATE_01 0x01

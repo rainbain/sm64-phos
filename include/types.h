@@ -13,11 +13,7 @@
 // actually return a value. This causes undefined behavior, which we'd rather
 // avoid on modern GCC. This only impacts -O2 and can matter for both the function
 // itself and functions that call it.
-#ifdef AVOID_UB
-    #define BAD_RETURN(cmd) void
-#else
-    #define BAD_RETURN(cmd) cmd
-#endif
+#define BAD_RETURN(cmd) void
 
 
 struct Controller {
@@ -56,21 +52,6 @@ typedef u8 Texture;
 typedef s8 RoomData; // Rooms are limited to -128 to 127. Change the type if you wish to have more rooms.
 typedef Collision TerrainData;
 typedef TerrainData Vec3Terrain[3];
-
-enum SpTaskState {
-    SPTASK_STATE_NOT_STARTED,
-    SPTASK_STATE_RUNNING,
-    SPTASK_STATE_INTERRUPTED,
-    SPTASK_STATE_FINISHED,
-    SPTASK_STATE_FINISHED_DP
-};
-
-struct SPTask {
-    /*0x00*/ OSTask task;
-    /*0x40*/ OSMesgQueue *msgqueue;
-    /*0x44*/ OSMesg msg;
-    /*0x48*/ enum SpTaskState state;
-}; // size = 0x4C, align = 0x8
 
 struct VblankHandler {
     OSMesgQueue *queue;

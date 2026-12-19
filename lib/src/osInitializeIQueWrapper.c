@@ -1,5 +1,5 @@
 #include "ultra64.h"
-#include "PR/os.h"
+#include "os.h"
 
 #ifdef VERSION_CN
 s32 osMotorStart(OSPfs *pfs) {

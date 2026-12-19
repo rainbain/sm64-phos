@@ -1,8 +1,8 @@
 #include "libultra_internal.h"
-#include "PR/R4300.h"
+#include "R4300.h"
 #include "piint.h"
-#include "PR/rcp.h"
-#include "PR/ique.h"
+#include "rcp.h"
+#include "ique.h"
 #include <macros.h>
 
 typedef struct {

@@ -1,8 +1,8 @@
 #ifndef GD_RENDERER_H
 #define GD_RENDERER_H
 
-#include <PR/ultratypes.h>
-#include <PR/os_cont.h>
+#include <ultratypes.h>
+#include <os_cont.h>
 
 #include "gd_types.h"
 #include "macros.h"
@@ -112,7 +112,6 @@ void func_801A4438(f32 x, f32 y, f32 z);
 void stub_renderer_10(u32 arg0);
 void stub_draw_label_text(UNUSED char *s);
 void set_active_view(struct ObjView *v);
-void func_801A520C(void);
 void gd_init(void);
 void stub_renderer_12(s8 *arg0);    /* convert LE bytes to BE word? */
 void stub_renderer_13(UNUSED void *arg0);

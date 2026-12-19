@@ -584,12 +584,14 @@ static void level_cmd_create_whirlpool(void) {
 }
 
 static void level_cmd_set_blackout(void) {
-    osViBlack(CMD_GET(u8, 2));
+    //osViBlack(CMD_GET(u8, 2));
+    /// TODO RAINBAIN: No Blackout
     sCurrentCmd = CMD_NEXT;
 }
 
 static void level_cmd_set_gamma(void) {
-    osViSetSpecialFeatures(CMD_GET(u8, 2) == 0 ? OS_VI_GAMMA_OFF : OS_VI_GAMMA_ON);
+    //osViSetSpecialFeatures(CMD_GET(u8, 2) == 0 ? OS_VI_GAMMA_OFF : OS_VI_GAMMA_ON);
+    /// TODO RAINBAIN: No Set Gamma
     sCurrentCmd = CMD_NEXT;
 }
 

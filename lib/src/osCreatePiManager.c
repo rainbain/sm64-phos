@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/os.h"
+#include "os.h"
 #include "piint.h"
 
 #include "macros.h"

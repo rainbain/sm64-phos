@@ -913,9 +913,6 @@ s32 gCurrAiBufferIndex;
 u64 *gAudioCmdBuffers[2];
 u64 *gAudioCmd;
 
-struct SPTask *gAudioTask;
-struct SPTask gAudioTasks[2];
-
 #if defined(VERSION_EU) || defined(VERSION_SH) || defined(VERSION_CN)
 f32 D_EU_802298D0;
 s32 gRefreshRate;

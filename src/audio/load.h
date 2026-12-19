@@ -1,7 +1,7 @@
 #ifndef AUDIO_LOAD_H
 #define AUDIO_LOAD_H
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #include "internal.h"
 

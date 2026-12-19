@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 #include <stdio.h>
 
 #include "bad_declarations.h"

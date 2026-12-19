@@ -1,8 +1,8 @@
 #ifndef _CONTROLLER_H
 #define _CONTROLLER_H
-#include "PR/os_internal.h"
-#include "PR/os.h"
-#include "PR/rcp.h"
+#include "os_internal.h"
+#include "os.h"
+#include "rcp.h"
 
 //should go somewhere else but
 #define CHNL_ERR(format) ((format.rxsize & CHNL_ERR_MASK) >> 4)

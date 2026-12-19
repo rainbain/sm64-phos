@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/R4300.h"
+#include "R4300.h"
 
 uintptr_t osVirtualToPhysical(void *addr) {
     if (IS_KSEG0(addr)) {

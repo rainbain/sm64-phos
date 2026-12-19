@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 
 s32 __osSiDeviceBusy() {
     register u32 status;

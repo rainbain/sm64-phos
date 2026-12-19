@@ -332,6 +332,8 @@ void audio_game_loop_tick(void) {
 /**
  * Sound processing thread. Runs at 60 FPS.
  */
+static s16 sDiscard[544 * 2];
+
 void thread4_sound(UNUSED void *arg) {
     audio_init();
     sound_init();
@@ -347,13 +349,7 @@ void thread4_sound(UNUSED void *arg) {
 
         osRecvMesg(&sSoundMesgQueue, &msg, OS_MESG_BLOCK);
         if (gResetTimer < 25) {
-            struct SPTask *spTask;
-            profiler_log_thread4_time();
-            spTask = create_next_audio_frame_task();
-            if (spTask != NULL) {
-                dispatch_audio_sptask(spTask);
-            }
-            profiler_log_thread4_time();
+            create_next_audio_buffer(sDiscard, 544);
         }
     }
 }

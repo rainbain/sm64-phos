@@ -2,7 +2,7 @@
 
 #include "macros.inc"
 
-#include <PR/R4300.h>
+#include <R4300.h>
 
 
 .section .text, "ax"

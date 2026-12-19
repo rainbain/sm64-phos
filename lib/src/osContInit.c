@@ -1,8 +1,8 @@
 #include "libultra_internal.h"
 #include "osContInternal.h"
-#include "PR/os.h"
+#include "os.h"
 #include "controller.h"
-#include "PR/ique.h"
+#include "ique.h"
 
 void __osPackRequestData(u8);
 void __osContGetInitData(u8 *, OSContStatus *);

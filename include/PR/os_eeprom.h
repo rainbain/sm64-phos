@@ -34,7 +34,7 @@
 extern "C" {
 #endif
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 #include "os_message.h"
 
 

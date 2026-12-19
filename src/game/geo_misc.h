@@ -1,8 +1,8 @@
 #ifndef GEO_MISC_H
 #define GEO_MISC_H
 
-#include <PR/ultratypes.h>
-#include <PR/gbi.h>
+#include <ultratypes.h>
+#include <gbi.h>
 
 enum FlyingCarpetState {
     FLYING_CARPET_IDLE = 0,

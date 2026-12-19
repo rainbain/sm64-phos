@@ -3,7 +3,7 @@
 #if ENABLE_RUMBLE
 
 #include <ultra64.h>
-#include <PR/os.h>
+#include <os.h>
 #include "macros.h"
 
 #include "buffers/buffers.h"

@@ -1,7 +1,7 @@
 #ifndef GFX_OUTPUT_BUFFER_H
 #define GFX_OUTPUT_BUFFER_H
 
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 
 #ifdef VERSION_EU
 // 0x17e00 bytes, aligned to a 0x200-byte boundary through sm64.ld. The alignment

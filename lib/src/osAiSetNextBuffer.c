@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 
 /**
  * It is worth noting that a previous hardware bug has been fixed by a software

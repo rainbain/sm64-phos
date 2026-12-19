@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 #include "bstring.h"
 #include "new_func.h"
 #include "macros.h"

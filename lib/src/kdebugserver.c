@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rdb.h"
+#include "rdb.h"
 
 #ifndef VERSION_CN
 static s32 debugState = 0;

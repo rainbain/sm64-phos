@@ -1,6 +1,6 @@
 #include "libultra_internal.h"
-#include "PR/rdb.h"
-#include "PR/R4300.h"
+#include "rdb.h"
+#include "R4300.h"
 
 u32 __osRdbSendMessage = 0;
 u32 __osRdbWriteOK = 1;

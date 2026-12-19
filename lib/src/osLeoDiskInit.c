@@ -1,6 +1,6 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
-#include "PR/os.h"
+#include "rcp.h"
+#include "os.h"
 
 OSPiHandle __Dom2SpeedParam;
 OSPiHandle *__osDiskHandle;

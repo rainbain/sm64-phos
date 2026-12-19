@@ -1,4 +1,4 @@
-#include <PR/ultratypes.h>
+#include <ultratypes.h>
 #include <stdio.h>
 
 #if defined(VERSION_JP) || defined(VERSION_US)

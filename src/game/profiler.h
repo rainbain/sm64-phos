@@ -1,8 +1,8 @@
 #ifndef PROFILER_H
 #define PROFILER_H
 
-#include <PR/ultratypes.h>
-#include <PR/os_time.h>
+#include <ultratypes.h>
+#include <os.h>
 
 #include "types.h"
 

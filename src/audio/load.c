@@ -1,6 +1,6 @@
 #if !defined(VERSION_SH) && !defined(VERSION_CN)
 #include <ultra64.h>
-#include <PR/os.h>
+#include <os.h>
 
 #include "data.h"
 #include "external.h"
@@ -992,9 +992,6 @@ void audio_init() {
     gAudioTaskIndex = 0;
     gCurrAiBufferIndex = 0;
     gSoundMode = 0;
-    gAudioTask = NULL;
-    gAudioTasks[0].task.t.data_size = 0;
-    gAudioTasks[1].task.t.data_size = 0;
     osCreateMesgQueue(&gAudioDmaMesgQueue, &gAudioDmaMesg, 1);
     osCreateMesgQueue(&gCurrAudioFrameDmaQueue, gCurrAudioFrameDmaMesgBufs,
                       ARRAY_COUNT(gCurrAudioFrameDmaMesgBufs));

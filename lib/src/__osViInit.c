@@ -1,6 +1,6 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
-#include "PR/os.h"
+#include "rcp.h"
+#include "os.h"
 
 OSViContext sViContexts[2] = { 0 };
 OSViContext *__osViCurr = &sViContexts[0];

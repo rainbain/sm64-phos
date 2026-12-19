@@ -3,9 +3,9 @@
 
 #include "macros.inc"
 
-#include <PR/R4300.h>
-#include <PR/rcp.h>
-#include <PR/os.h>
+#include <R4300.h>
+#include <rcp.h>
+#include <os.h>
 
 .section .text, "ax"
 

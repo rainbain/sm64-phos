@@ -1,5 +1,5 @@
 #include "libultra_internal.h"
-#include "PR/rcp.h"
+#include "rcp.h"
 
 extern OSViContext *__osViNext;
 extern OSViContext *__osViCurr;
