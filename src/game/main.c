@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include <stdlib.h>
 
+#include "gbi.h"
 #include "sm64.h"
 #include "audio/external.h"
 #include "game_init.h"
@@ -12,6 +13,8 @@
 #include "segment_symbols.h"
 #include "main.h"
 #include "rumble_init.h"
+
+#include "emu_fast3d.h"
 
 #include "phos/system/rtos.h"
 #include "phos/log.h"
@@ -133,7 +136,8 @@ void send_sp_task_message(OSMesg *msg) {
     osSendMesg(&gSPTaskMesgQueue, msg, OS_MESG_NOBLOCK);
 }
 
-void exec_display_list() {
+void exec_display_list(Gfx* dl) {
+    emu_fast3d_exec_display_list(dl);
     osSendMesg(&gGfxVblankQueue, (OSMesg) 2, OS_MESG_NOBLOCK);   // "frame done"
 }
 
@@ -156,6 +160,8 @@ static void debug_heartbeat(void) {
 
 void main_func(void) {
     osInitialize();
+
+    emu_fast3d_init();
 
     // Creating and calling into idle thread removed
     // It just initializes hardware from inside SM64's RTOS

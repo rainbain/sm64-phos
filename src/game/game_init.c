@@ -304,7 +304,7 @@ void render_init(void) {
     init_rcp();
     clear_framebuffer(0);
     end_master_display_list();
-    exec_display_list();
+    exec_display_list(gGfxPool->buffer);
 
     sRenderingFramebuffer++;
     gGlobalTimer++;
@@ -334,7 +334,7 @@ void display_and_vsync(void) {
         gGoddardVblankCallback();
         gGoddardVblankCallback = NULL;
     }
-    exec_display_list();
+    exec_display_list(gGfxPool->buffer);
     profiler_log_thread5_time(AFTER_DISPLAY_LISTS);
     osRecvMesg(&gGameVblankQueue, &gMainReceivedMesg, OS_MESG_BLOCK);
 

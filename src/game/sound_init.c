@@ -16,6 +16,8 @@
 #include "sound_init.h"
 #include "rumble_init.h"
 
+#include "phos/audio/codec.h"
+
 #define MUSIC_NONE 0xFFFF
 
 static Vec3f unused80339DC0;
@@ -338,6 +340,9 @@ void thread4_sound(UNUSED void *arg) {
     audio_init();
     sound_init();
 
+    phos_audio_codec_initialize();
+    phos_audio_codec_configure_output(PHOS_AUDIO_CODEC_SINK_LOUDSPEAKER, 100.0f);
+
     // Zero-out unused vector
     vec3f_copy(unused80339DC0, gVec3fZero);
 
@@ -350,6 +355,8 @@ void thread4_sound(UNUSED void *arg) {
         osRecvMesg(&sSoundMesgQueue, &msg, OS_MESG_BLOCK);
         if (gResetTimer < 25) {
             create_next_audio_buffer(sDiscard, 544);
+            size_t bytes_written;
+            phos_audio_codec_write_buffer(sDiscard, sizeof(sDiscard), &bytes_written, 1000);
         }
     }
 }

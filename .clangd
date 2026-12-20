@@ -3,3 +3,4 @@ CompileFlags:
     - -I/home/rainbain/Documents/personal_projects/Phone/software/phosphorus/apps/sm64-phos/app/portable/
     - -I/home/rainbain/Documents/personal_projects/Phone/software/phosphorus/apps/sm64-phos/include/
     - -I/home/rainbain/Documents/personal_projects/Phone/software/phosphorus/apps/sm64-phos/src/
+    - -I/home/rainbain/Documents/personal_projects/Phone/software/phosphorus/fpga/upGX/sdk/drivers/

@@ -26,6 +26,6 @@ extern s8 gShowProfiler;
 extern s8 gShowDebugText;
 
 void set_vblank_handler(s32 index, struct VblankHandler *handler, OSMesgQueue *queue, OSMesg *msg);
-void exec_display_list();
+void exec_display_list(Gfx* dl);
 
 #endif // MAIN_H

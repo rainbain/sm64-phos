@@ -48,6 +48,8 @@ GAME_INCLUDES = (
     f"{TARGET_GEN_DIR}/",
     "src/",
     ".",
+    "../../fpga/upGX/sdk/drivers/",
+    "/usr/include/SDL2"
 )
 
 
@@ -385,6 +387,8 @@ class SM64Recipe(AppRecipe):
     SOURCES = (
         "app/app_main.c",
         "app/portable/*.c",
+        "../../fpga/upGX/sdk/drivers/*.c",
+        "../../fpga/upGX/sdk/emulator/*.c",
 
         # SM64 game code and data (everything but libultra)
         *game_sources(),
